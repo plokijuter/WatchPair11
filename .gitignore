@@ -39,3 +39,6 @@ backups/
 # Theos build artifacts inside tools/
 /tools/*/.theos/
 /tools/*/packages/
+
+# Dylib fetched from the macOS CI build
+/ci-dist/

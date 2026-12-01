@@ -9,32 +9,32 @@ Codename: WatchPair11
 Architectures: iphoneos-arm64
 Components: main
 Description: Tweak iOS 16.6 + watchOS 11.5 pairing with native Apple Pay support
-Date: Wed, 21 Oct 2026 22:39:56 UTC
+Date: Tue, 01 Dec 2026 00:24:16 UTC
 MD5Sum:
- 9b28d1dbdf78d98e2d56c85e9f8ee05f             1523 Packages
- e2ecb6a0096a29dc7baa6c1dc1f69a07              823 Packages.gz
- 9c54a36e1a77824e1a2f5408a4937514              909 Packages.bz2
+ 7fd4ff72c12b97e35ab7915e4a81f8de             1523 Packages
+ 7fc189dc9ae45c5203078ed8b411a91f              826 Packages.gz
+ 6e51bfdb30f6e59e5bf01d588b5b099f              911 Packages.bz2
 SHA1:
- cd3ea6d1bce5b47ddbc59c0947377179eed7a693             1523 Packages
- e4a7e6fa35a684cb9cafb90ac459f99442c1f956              823 Packages.gz
- bc97ba461715cd3dd1c7420542aefb982de56d9a              909 Packages.bz2
+ 35b8c4ab0c476f8a74887ff9c095db9f4c5b0d8c             1523 Packages
+ 28c1bb40b2553ae3b8ad521f0b1c1c8e605b3104              826 Packages.gz
+ 76d82066fd9792546c293906ec9cb1aa5d774fe2              911 Packages.bz2
 SHA256:
- 079b0415f435a09a5a65f591c7e2f5c98eebde87b59024483fbf8ccdfe9bcde1             1523 Packages
- 78c6caf9b9a19e9fcc205b7dd1a77d975d52ce41daa93440dde55d2fcfb5821a              823 Packages.gz
- f925e3f135bb6522d8a640582efb1872abd5c593814d27960cffb50fbe62c716              909 Packages.bz2
+ a1fdc56b10f36da7cb585c0b76345c2a89ab757ba03a2d66e48972685b6b2522             1523 Packages
+ 10a2cd51e72aaecc8146316c5f604769a4afe0348bbf0f1693b82cdd81e0a7f8              826 Packages.gz
+ a3edd73618ae75e8ca227c47fadd36ea1c126fe8f790e8e6aee23246dda1d60c              911 Packages.bz2
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEzbfMjJino8n+5jI3ofF35UnOLdEFAmrZPzwACgkQofF35UnO
-LdF9lg//eomtAsHEHACyeAuRfTXgDD+zNpA5knq17DS6PTucMc8iSEqxPRYNjcox
-dTcjt8IVFlAs7NguE4z9q86rxOn+t0Bcu/RpP9Iz7cFpRuehgSHCi6VAaZ2UZz7A
-A3WRq0oi3KbgOxwr1wlQA3rqJTp9HKDI7Rb7/r4KZ5haE37Z3aQkfQsrU88j9ZQZ
-L81rSCeCNi5+Z0lTvZOfuBlQOKehqEegHG6Mb85ksdbPQydnv02On5360sYQOhk/
-cK7Mw3/LFRabBsxVbhLpKUIhEQwupX7S7J8t9Pf1cTYtE8Kb0huh/gDmIaWTNgXe
-tEs5zlDbFMK7cwCcgpSPjM2fL3LVg9umlbxJKKDeL08HjOibWO+n3Fi6vQf1M1kW
-onTrhcCmgRLZoUhXzOWbjenAV5Gt5GqymFwR6oeXTKjtY5amx1F/vUDCdV/pxGtK
-VLObc5wMe4xxUQ1DOVRnk71yGWrCypp4uHS5Wzw22HYdr9Y+quvEB6hd6bzuzpal
-vv7ogYc4vpBziz052vWaw3LrJSIizqmL6d2Vwi1mP7OLcdHqbP18ttCuJ6xTNBsu
-4WOepA/vVhH3iOzD5SpU/fPymAWLgAmYne9JqJnpjbhiCQm7VsT/fK2j97t0/pgj
-5H4waL6zffj18E9kOQpEQXzAdg9PXurBD6P200LDojJTfJvGd7A=
-=/wZB
+iQIzBAEBCgAdFiEEzbfMjJino8n+5jI3ofF35UnOLdEFAmsOE7AACgkQofF35UnO
+LdEgVhAApuW4U9YgZsZx+95JQNwKZFx++t7D+Jbf/ws+f+neZ9QgojiioV37pbgD
+GGx11IcB4KqUR1zDVh/f3RtbDHl/k9m0AtOaWjRDWyLP5PXMezdF/kqwRHpnUVB4
+wOYnNAzxeGcf4uuvCG6t7VcmnHYauN0uW2v2u3ZDT/jtzb7o/hbvYKEfE4LJzaSs
+AKSqKYwd4tNHGFBQGb1xHWLgBL/wd709RzNr7rAvRT94m7F22AnkCV9WuR3TrW8v
+rUiAJoU0MN86q29VR/xtrHEG5iDus8oUxao4l/6azXmIXy3etDdJvT4O9R7f+shG
+N696fYlLC4bbOwFn8FyKsAVTv0nPu+UdnRHPnMCI9BkcnPI+fsKeLLnetrKdGbRT
+MJH6P+At4qq4B8VoNlY0VugPys9ttFhRPT9fMirgYNWU8RMTYZ4ySkiSkfvUyvDI
+0pIAdwEMAaMt5c+LJm7WfI3n0Lfrh30XdhhqxSBfsZ88dBM1SN2bRripF1EHk8Ql
+DHepkEZb9cVtwjp43RVdJNPLE5ahYXra8a6U1IYZBiFEpR3KE/b4fUaWI/9GKxas
+gjBtbKZau0x/WrhdckYmi23HkrJcyL4t8Q88YLgpLTEpCKlRFcgPjwlahOh3iFxN
+Ee/sZ0OE9cyE4Ti1e8YfAYMqybG98OPHLN1EmDFmgALL+SCjbOQ=
+=MS6I
 -----END PGP SIGNATURE-----

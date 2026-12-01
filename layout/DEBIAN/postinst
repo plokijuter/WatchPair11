@@ -20,6 +20,10 @@ else
   echo "[WP11]   uicache not found at /var/jb/usr/bin/uicache — icon may not appear"
 fi
 
+echo "[WP11] Re-signed appconduitd (keeps Messages on the Watch)..."
+"${JB_PREFIX}/opt/watchpair11/setup-appconduitd.sh" \
+  || echo "[WP11]   appconduitd step failed: Messages may still disappear from the Watch"
+
 echo "[WP11] Killing Watch-related daemons (they will respawn with the tweak loaded)..."
 for d in bluetoothd companionproxyd nptocompaniond terminusd pairedsyncd \
          Bridge identityservicesd imagent apsd appconduitd passd; do

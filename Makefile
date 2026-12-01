@@ -16,13 +16,12 @@ export THEOS ?= $(HOME)/theos
 THEOS_PACKAGE_SCHEME = rootless
 
 INSTALL_TARGET_PROCESSES = SpringBoard
-# arm64 ONLY for the tweak dylib. The Linux toolchain (L1ghtmann clang 11) can
-# only emit the OLD arm64e ABI; on iOS 15+ dyld prefers that slice in arm64e
-# processes and the %ctor dies on its first constant NSString (SIGBUS "Address
-# size fault" in objc_msgSend) -> SpringBoard + bluetoothd crash -> safe mode.
-# Seen 2026-10-21 under ElleKit's libinjector. Without an arm64e slice dyld
-# loads the arm64 one, which works (same fix as opa334/SliceFixup).
-# Do NOT add arm64e back unless the toolchain emits the new ABI.
+# The shipped dylib comes from scripts/build-dylib-ci.sh (macOS, arm64 + arm64e
+# new ABI) ; after-stage below swaps it in. Never ship a dylib built here:
+# - The Linux toolchain (L1ghtmann clang 11) only emits the OLD arm64e ABI: the
+#   %ctor crashes SpringBoard and bluetoothd -> safe mode (seen 2026-10-21).
+# - arm64 alone is silently not loaded by arm64e daemons, so the BLE drain fix
+#   stays off with no error (ElleKit ignores the dlopen failure, seen 2026-11-04).
 ARCHS = arm64
 
 include $(THEOS)/makefiles/common.mk
@@ -56,3 +55,8 @@ DSC_EXTRACTOR_BIN := $(TOOLS_LAYOUT_DIR)/dsc_extractor
 before-stage::
 	@$(MAKE) -C tools/ct_bypass_ios build-and-stage THEOS=$(THEOS)
 	@$(MAKE) -C tools/dsc_extractor build-and-stage THEOS=$(THEOS)
+
+after-stage::
+	@python3 scripts/check_dylib.py ci-dist/WatchPair11.dylib
+	@sha256sum -c --quiet ci-dist/source.sha256 || { echo "Tweak.xm changed: run scripts/build-dylib-ci.sh" >&2; exit 1; }
+	@install -m 755 ci-dist/WatchPair11.dylib "$(THEOS_STAGING_DIR)/Library/MobileSubstrate/DynamicLibraries/WatchPair11.dylib"

@@ -1,0 +1,8 @@
+#!/bin/bash
+# WatchPair11 — on removal, give appconduitd back to Apple.
+# Upgrades keep the twin : the new postinst refreshes it.
+case "$1" in
+  remove|deconfigure)
+    /var/jb/opt/watchpair11/setup-appconduitd.sh remove || true ;;
+esac
+exit 0

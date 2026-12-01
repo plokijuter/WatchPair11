@@ -1,0 +1,24 @@
+name: build-dylib
+on: push
+jobs:
+  dylib:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos
+        run: |
+          brew install ldid make xz
+          git clone --recursive --depth 1 https://github.com/theos/theos "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          echo "$(brew --prefix)/opt/make/libexec/gnubin" >> "$GITHUB_PATH"
+      - name: Build
+        run: |
+          xcodebuild -version
+          make FINALPACKAGE=1 messages=yes
+          cp .theos/obj/WatchPair11.dylib WatchPair11.dylib
+          lipo -info WatchPair11.dylib
+          otool -L WatchPair11.dylib
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dylib
+          path: WatchPair11.dylib

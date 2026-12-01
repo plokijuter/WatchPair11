@@ -27,6 +27,7 @@ Or grab the `.deb` from the [latest release](https://github.com/plokijuter/Watch
 - Pairing watchOS 11.5 ↔ iOS 16.6
 - BLE drain fix
 - iMessage + 3rd-party notifications on Watch (FB Messenger, WhatsApp, …)
+- Messages app stays installed on the Watch (v8.0-5+ ; before, iOS 16 deleted it at every reconnection)
 - **Apple Pay "Add Card" on Watch** (v7.15+, optional one-tap setup via the installer app)
 
 ## What doesn't
@@ -44,7 +45,7 @@ Tested only on iPhone 14 Pro Max + iOS 16.6 (20G75) + nathanlr. **iOS 17 is not 
 
 ## If safe mode hits right after installing
 
-**First, make sure you are on 8.0-4 or later.** 8.0-3 and earlier went into safe mode whenever ElleKit loaded the tweak. The cause was an old-ABI arm64e slice in the dylib, and 8.0-4 ships it arm64-only.
+**First, make sure you are on 8.0-4 or later.** 8.0-3 and earlier went into safe mode whenever ElleKit loaded the tweak. The cause was an old-ABI arm64e slice in the dylib: 8.0-4 shipped it arm64-only, and 8.0-5 ships arm64 + new-ABI arm64e built on macOS.
 
 Safe mode at respring means the tweak crashed SpringBoard; the Apple Pay rollback script does not fix that. In safe mode tweaks are not loaded, so:
 
@@ -67,6 +68,7 @@ sudo bash "$(jbroot)/opt/watchpair11/rollback-applepay.sh"
 
 See [Releases](https://github.com/plokijuter/WatchPair11/releases). Highlights :
 
+- **v8.0-5** — Messages no longer disappears from the Watch. iOS 16's `appconduitd` did not count watchOS 11 Messages as an installable system app and deleted it at every reconnection (`Reunion … rule 1`); the tweak's fix never loaded because `appconduitd` was not injected. The package now installs a re-signed `appconduitd` that nathanlr redirects to (`/var/jb/opt/watchpair11/setup-appconduitd.sh`, removed again if the package is uninstalled ; nathanlr only, roothide skips it). Messages comes back by itself at the next reconnection. Also: the tweak dylib is arm64 + new-ABI arm64e again (built on macOS ; 8.0-4's arm64-only dylib was not loaded by arm64e daemons), and `/var/tmp/wp11.log` is capped at 500 lines per process.
 - **v8.0** — Full on-device Apple Pay pipeline. Works on **any iOS build** out of the box, no maintainer effort per release. The first `Setup Apple Pay` tap on a non-canonical build extracts `passd` from the device's own dyld_shared_cache, patches it, ldid-signs it and applies the CoreTrust bypass — all on the iPhone in ~30-60 seconds. Subsequent runs are instant (cached). The pre-built `passd_signed_20G75.bin` for iOS 16.6 is still bundled, so canonical-build users see no change. See `docs-internal/V8_ON_DEVICE_PIPELINE.md`. Architecture simplification: single .deb for both nathanlr and roothide (was 2 separate builds in v7.19). Roothide compatibility now via runtime detection in `setup-applepay.sh` — no source changes needed for the JB difference.
 - **v7.19** — Multi-iOS Apple Pay support + roothide variant. (a) Per-build pre-signed `passd` binaries (e.g. `passd_signed_20G75.bin`) — `setup-applepay.sh` auto-detects the device build and picks the matching binary. Currently bundled : 20G75 (iOS 16.6). To add a build, run `scripts/build_passd_for_ios_version.sh <passd> <buildId>`. See `docs-internal/MULTI_IOS_BUILD.md`. (b) Parallel roothide variant (`com.watchpair11.roothide`) from the same source tree. Setup/rollback scripts auto-detect rootless vs roothide. Path resolution wrapped in `jbroot()`.
 - **v7.18** — single `com.watchpair11` package : tweak + home-screen app + Apple Pay scripts in one .deb. Auto-replaces the old split packages. App now has Respring + Userspace Reboot buttons.
@@ -87,6 +89,7 @@ See [Releases](https://github.com/plokijuter/WatchPair11/releases). Highlights :
 ```bash
 cd watchos26-tweak
 bash tools/fetch_external.sh        # one-time : pulls libcrypto.a/libssl.a (~47 MB, gitignored)
+bash scripts/build-dylib-ci.sh      # tweak dylib from the macOS CI (arm64 + arm64e new ABI) -> ci-dist/
 make package THEOS=$HOME/theos
 ```
 

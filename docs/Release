@@ -6,16 +6,16 @@ Codename: WatchPair11
 Architectures: iphoneos-arm64
 Components: main
 Description: Tweak iOS 16.6 + watchOS 11.5 pairing with native Apple Pay support
-Date: Wed, 21 Oct 2026 22:39:56 UTC
+Date: Tue, 01 Dec 2026 00:24:16 UTC
 MD5Sum:
- 9b28d1dbdf78d98e2d56c85e9f8ee05f             1523 Packages
- e2ecb6a0096a29dc7baa6c1dc1f69a07              823 Packages.gz
- 9c54a36e1a77824e1a2f5408a4937514              909 Packages.bz2
+ 7fd4ff72c12b97e35ab7915e4a81f8de             1523 Packages
+ 7fc189dc9ae45c5203078ed8b411a91f              826 Packages.gz
+ 6e51bfdb30f6e59e5bf01d588b5b099f              911 Packages.bz2
 SHA1:
- cd3ea6d1bce5b47ddbc59c0947377179eed7a693             1523 Packages
- e4a7e6fa35a684cb9cafb90ac459f99442c1f956              823 Packages.gz
- bc97ba461715cd3dd1c7420542aefb982de56d9a              909 Packages.bz2
+ 35b8c4ab0c476f8a74887ff9c095db9f4c5b0d8c             1523 Packages
+ 28c1bb40b2553ae3b8ad521f0b1c1c8e605b3104              826 Packages.gz
+ 76d82066fd9792546c293906ec9cb1aa5d774fe2              911 Packages.bz2
 SHA256:
- 079b0415f435a09a5a65f591c7e2f5c98eebde87b59024483fbf8ccdfe9bcde1             1523 Packages
- 78c6caf9b9a19e9fcc205b7dd1a77d975d52ce41daa93440dde55d2fcfb5821a              823 Packages.gz
- f925e3f135bb6522d8a640582efb1872abd5c593814d27960cffb50fbe62c716              909 Packages.bz2
+ a1fdc56b10f36da7cb585c0b76345c2a89ab757ba03a2d66e48972685b6b2522             1523 Packages
+ 10a2cd51e72aaecc8146316c5f604769a4afe0348bbf0f1693b82cdd81e0a7f8              826 Packages.gz
+ a3edd73618ae75e8ca227c47fadd36ea1c126fe8f790e8e6aee23246dda1d60c              911 Packages.bz2

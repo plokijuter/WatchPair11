@@ -57,8 +57,14 @@ extern Boolean CFPreferencesSynchronize(CFStringRef appID, CFStringRef user, CFS
 // Lisible avec Filza
 // =====================================================================
 #define WP11_LOG_PATH @"/var/tmp/wp11.log"
+// Per process. bluetoothd alone logged 3.4 KB/s (about 300 MB/day) without a cap.
+#define WP11_LOG_MAX_LINES 500
+static int s_wp11LogLines = 0;
 
 static void wp11log(NSString *fmt, ...) {
+    if (s_wp11LogLines >= WP11_LOG_MAX_LINES) return;
+    s_wp11LogLines++;
+
     va_list args;
     va_start(args, fmt);
     NSString *msg = [[NSString alloc] initWithFormat:fmt arguments:args];
@@ -1484,6 +1490,7 @@ static int s_logCounter = 0;
 static NSTimeInterval s_lastLogReset = 0;
 #define MAX_LOG_PER_SEC 30
 static BOOL shouldLog(void) {
+    if (s_wp11LogLines >= WP11_LOG_MAX_LINES) return NO;
     NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
     if (now - s_lastLogReset >= 1.0) {
         s_lastLogReset = now;
@@ -1533,8 +1540,10 @@ static NSString *hexDump(NSData *d, NSUInteger maxBytes) {
 // Hook: -[CBDevice setBleAdvertisementData:] — entry point for raw adv bytes
 static void hooked_setBleAdvertisementData(id self, SEL _cmd, NSData *data) {
     @try {
-        wp11log(@"[BLE] setBleAdvertisementData: len=%lu hex=%@",
-                (unsigned long)(data ? data.length : 0), hexDump(data, 80));
+        if (shouldLog()) {
+            wp11log(@"[BLE] setBleAdvertisementData: len=%lu hex=%@",
+                    (unsigned long)(data ? data.length : 0), hexDump(data, 80));
+        }
     } @catch (NSException *e) {}
     if (s_orig_setBleAdvertisementData) {
         ((void(*)(id, SEL, NSData *))s_orig_setBleAdvertisementData)(self, _cmd, data);

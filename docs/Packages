@@ -13,19 +13,19 @@ Description: One-shot restore of /var/jb/etc/master.passwd from the latest .bak 
 Name: master.passwd Restore
 
 Package: com.watchpair11
-Version: 8.0-4
+Version: 8.0-5
 Architecture: iphoneos-arm64
 Maintainer: plokijuter
-Installed-Size: 11320
+Installed-Size: 12204
 Depends: ellekit | mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
 Conflicts: com.watchpair11.tweak (<< 8.0), com.watchpair11.installer (<< 8.0)
 Replaces: com.watchpair11.tweak (<< 8.0), com.watchpair11.installer (<< 8.0)
 Provides: com.watchpair11.tweak, com.watchpair11.installer
-Filename: debs/com.watchpair11_8.0-4_iphoneos-arm64.deb
-Size: 3449942
-MD5sum: 9732ee3d5bc26a23f7de13df8f373557
-SHA1: 4a7d1b5ad850ca1e8782f0c15dfd216bd126fda4
-SHA256: 5f778ba8d214629846e61de8d2149bbf424edc028cb5df709741108d7e824933
+Filename: debs/com.watchpair11_8.0-5_iphoneos-arm64.deb
+Size: 3626060
+MD5sum: 7c0aa19280703953ad15c1495fc58ca5
+SHA1: 5a29d823b9a9e5f30009cbaae2c67595ecfa4fb1
+SHA256: 7b07256c3cc133a78330019af107ee3c81a4d3abab3935297271b6f4e84ac13f
 Section: Tweaks
 Description: Pair Apple Watch watchOS 11.5 (Series 10+) with iPhone iOS 16.6. Single .deb works on both nathanlr (rootless) and roothide (Dopamine 2.x) jailbreaks. Includes optional native Apple Pay setup. Home-screen app for one-tap Apple Pay setup + rollback.
 Author: plokijuter
